@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a14">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Portfolio">
+<link rel="manifest" href="manifest.webmanifest">
+<script>(function(){var c=document.createElement('canvas');c.width=c.height=180;var x=c.getContext('2d');var g=x.createLinearGradient(0,0,0,180);g.addColorStop(0,'#1b1f4a');g.addColorStop(1,'#070a14');x.fillStyle=g;x.fillRect(0,0,180,180);x.strokeStyle='#38bdf8';x.lineWidth=10;x.lineJoin='round';x.beginPath();[[32,126],[61,104],[83,115],[112,72],[133,83],[151,47]].forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke();x.fillStyle='#8b7cf6';x.beginPath();x.arc(151,47,8,0,7);x.fill();var l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)})()</script>
+<title>Portfolio</title>
+<style>
+:root{--bg:#070a14;--card:#0f1424;--c2:#141b30;--line:#222b47;--tx:#e8ecf8;--mu:#7f8aa8;--g:#4ade80;--r:#fb7185;--a:#8b7cf6;--b:#38bdf8;--y:#fbbf24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:var(--bg)}
+body{margin:auto;background:radial-gradient(1000px 500px at 80% -10%,#1b1f4a66,transparent),var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,sans-serif;max-width:980px;padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+.card{background:linear-gradient(160deg,var(--card),#0b1020);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+.mu{color:var(--mu);font-size:13px}.big{font-size:42px;font-weight:700;letter-spacing:-1px;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.box{background:var(--c2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.box b{display:block;font:600 19px ui-monospace,monospace;margin-top:4px}
+.pos{color:var(--g)}.neg{color:var(--r)}.warn{color:var(--y)}
+.bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}.bar .l{width:84px;text-align:right;color:var(--mu)}
+.bar .t{flex:1;height:14px;background:#0a0f1e;border-radius:9px;overflow:hidden}.bar .f{height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+.bar .v{width:150px;font:12px ui-monospace,monospace}
+button,select,input,textarea{background:var(--c2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px}
+button{cursor:pointer;font-size:14px}button.p{background:linear-gradient(90deg,var(--a),var(--b));color:#06091a;font-weight:600;border:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:12px}th{color:var(--mu);text-align:right;font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;text-align:right;border-bottom:1px solid #1a2240;font-family:ui-monospace,monospace}th:first-child,td:first-child{text-align:left;font-family:inherit}
+.tbl{overflow-x:auto}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:20px;width:min(460px,92vw)}dialog::backdrop{background:#000b}
+dialog label{display:block;margin:8px 0;font-size:13px;color:var(--mu)}dialog input,dialog select,dialog textarea{width:100%;margin-top:3px}
+svg{width:100%;height:170px}.seg button{border-radius:0}.seg button:first-child{border-radius:12px 0 0 12px}.seg button:last-child{border-radius:0 12px 12px 0}.seg .on{background:var(--a);color:#06091a;font-weight:600}
+.pb{height:6px;background:#0a0f1e;border-radius:4px;width:80px;margin-left:auto}.pb i{display:block;height:100%;border-radius:4px;background:var(--y)}
+#st{font-size:12px;color:var(--mu);margin-bottom:10px}
+</style></head><body>
+<div class="row">
+ <button class="p" onclick="openLot()">+ Nákup</button>
+ <button onclick="openBtc()">₿ BTC</button>
+ <button onclick="sellDlg()">Predaj</button>
+ <button onclick="dep()">+ Vklad</button>
+ <button onclick="refresh()">⟳ Ceny</button>
+ <div class="seg"><button id="cE" onclick="setCur('EUR')">EUR</button><button id="cU" onclick="setCur('USD')">USD</button></div>
+ <button onclick="$('fp').click()">Import PDF</button>
+ <button onclick="$('pt').showModal()">Vložiť text</button>
+ <button onclick="$('f').click()">Import JSON</button>
+ <button onclick="exp()">Export JSON</button>
+ <button onclick="cfg()">⚙</button>
+ <input type="file" id="fp" accept=".pdf" multiple hidden><input type="file" id="f" accept=".json" hidden>
+</div>
+<div id="st"></div>
+
+<div class="card">
+ <div class="mu">Hodnota portfólia</div><div class="big" id="total">–</div>
+ <div class="grid">
+  <div class="box"><span class="mu">Nerealizovaný zisk</span><b id="pl"></b><span class="mu" id="plp"></span></div>
+  <div class="box"><span class="mu">Realizovaný zisk + dividendy</span><b id="rl"></b><span class="mu" id="rln"></span></div>
+  <div class="box"><span class="mu">Od posledného snímku</span><b id="dr"></b><span class="mu" id="rd"></span></div>
+ </div>
+ <div class="mu" style="margin-top:18px">Zloženie</div><div id="comp"></div>
+</div>
+
+<div class="card"><div class="mu">Vývoj hodnoty</div>
+ <div class="grid" style="margin:10px 0"><div class="box"><span class="mu">Čisté vklady</span><b id="dep"></b><span class="mu" id="depn"></span></div>
+ <div class="box"><span class="mu">Bilancia (hodnota − vklady)</span><b id="bal"></b><span class="mu" id="balp"></span></div></div>
+ <svg id="ch" viewBox="0 0 600 170" preserveAspectRatio="none"></svg></div>
+
+<div class="card"><div class="row"><b style="flex:1">Pozície</b></div>
+<div class="tbl"><table><thead><tr><th>Ticker</th><th>Typ</th><th>Ks</th><th>Ø nákup</th><th>Cena</th><th>Hodnota</th><th>Zisk</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+
+<div class="card"><div class="row"><b style="flex:1">Časový test a oslobodenie – <span id="ctry"></span> (<span id="yrs"></span> r.)</b></div>
+<div class="mu" style="margin-bottom:8px">Simulácia: čo by bolo oslobodené, ak by si dnes predal všetko (spolu s predajmi z tohto roka).</div>
+<div class="grid" style="margin-bottom:12px">
+ <div class="box"><span class="mu">Oslobodené časovým testom</span><b id="x1"></b><span class="mu" id="x1n"></span></div>
+ <div class="box"><span class="mu" id="x2l">Oslobodené limitom</span><b id="x2"></b><span class="mu" id="x2n"></span></div>
+ <div class="box"><span class="mu">Zdaniteľný zisk po oslobodení</span><b id="x3"></b><span class="mu" id="x3n"></span></div>
+ <div class="box"><span class="mu">Odpustené spolu</span><b id="x4"></b><span class="mu" id="x4n"></span></div>
+</div>
+<div class="grid" style="margin-bottom:12px"><div class="box"><span class="mu">Loty po teste</span><b id="ex"></b><span class="mu" id="exg"></span></div>
+<div class="box"><span class="mu">Ešte v teste</span><b id="nex"></b><span class="mu" id="nexg"></span></div></div>
+<div class="tbl"><table><thead><tr><th>Ticker</th><th>Nákup</th><th>Ks</th><th>Test končí</th><th>Zostáva</th><th></th></tr></thead><tbody id="tt"></tbody></table></div>
+<div class="mu" style="margin-top:8px" id="note"></div></div>
+
+<dialog id="d"><form method="dialog" onsubmit="saveLot(event)"><h3>Nákup</h3>
+<label>Ticker<input id="t" required autocapitalize="characters"></label>
+<label>Typ<select id="ty"><option>Akcie</option><option>ETF</option><option>Krypto</option></select></label>
+<label>Počet kusov<input id="n" type="number" step="any" inputmode="decimal" required></label>
+<label>Cena za kus<input id="bp" type="number" step="any" inputmode="decimal" required></label>
+<label>Mena<select id="cu"><option>EUR</option><option>USD</option></select></label>
+<label>Poplatok<input id="fe" type="number" step="any" inputmode="decimal" value="0"></label>
+<label>Dátum<input id="dt" type="date" required></label>
+<div class="row"><button class="p">Uložiť</button><button type="button" onclick="d.close()">Zrušiť</button></div></form></dialog>
+
+<dialog id="bd"><form method="dialog" onsubmit="saveBtc(event)"><h3>₿ BTC z Trezoru</h3>
+<div class="mu">Pridaj každý nákup/prijatie zvlášť (kvôli časovému testu).</div>
+<label>Množstvo BTC<input id="b_q" type="number" step="any" inputmode="decimal" required></label>
+<label>Zadanie ceny<select id="b_m"><option value="total">Zaplatil som celkom</option><option value="unit">Cena za 1 BTC</option></select></label>
+<label>Suma<input id="b_p" type="number" step="any" inputmode="decimal" required></label>
+<label>Mena<select id="b_c"><option>EUR</option><option>USD</option></select></label>
+<label>Poplatok (voliteľné)<input id="b_f" type="number" step="any" inputmode="decimal" value="0"></label>
+<label>Dátum nákupu / prijatia<input id="b_d" type="date" required></label>
+<label>Poznámka<input id="b_n"></label>
+<div class="row"><button class="p">Pridať</button><button type="button" onclick="bd.close()">Zrušiť</button></div></form></dialog>
+
+<dialog id="s"><form method="dialog" onsubmit="doSell(event)"><h3>Predaj (FIFO)</h3>
+<label>Ticker<input id="st_t" required autocapitalize="characters"></label><label>Počet kusov<input id="st_n" type="number" step="any" inputmode="decimal" required></label>
+<label>Cena za kus<input id="st_p" type="number" step="any" inputmode="decimal" required></label>
+<label>Mena<select id="st_c"><option>EUR</option><option>USD</option></select></label>
+<label>Dátum<input id="st_d" type="date" required></label>
+<div class="row"><button class="p">Predať</button><button type="button" onclick="s.close()">Zrušiť</button></div></form></dialog>
+
+<dialog id="pt"><form method="dialog" onsubmit="pasteImport(event)"><h3>Text z PDF výpisu</h3>
+<div class="mu">Otvor Revolut „Account Statement“ PDF, označ všetko, skopíruj a vlož sem.</div>
+<textarea id="ptx" rows="10" required></textarea>
+<div class="row"><button class="p">Importovať</button><button type="button" onclick="$('pt').close()">Zrušiť</button></div></form></dialog>
+
+<dialog id="c"><form method="dialog" onsubmit="saveCfg(event)"><h3>Nastavenia</h3>
+<label>Daňová rezidencia<select id="co"><option value="CZ">Česko (3 roky + limit 100 000 Kč)</option><option value="SK">Slovensko (1 rok + 500 € ročne)</option></select></label>
+<label>Dĺžka časového testu (roky)<input id="y" type="number" step="any"></label>
+<label>Twelve Data API kľúč (ETF/akcie, voliteľné)<input id="k"></label>
+<label>Mapovanie tickerov (JSON)<input id="mp"></label>
+<div class="row"><button class="p">Uložiť</button><button type="button" onclick="c.close()">Zrušiť</button><button type="button" onclick="wipe()">Vymazať všetky dáta</button></div></form></dialog>
+
+<script>
+const KEY='portfolio_v2',$=id=>document.getElementById(id),d=$('d'),s=$('s'),c=$('c'),bd=$('bd');
+const blank=()=>({lots:[],closed:[],deposits:[],divs:[],snaps:[],prices:{},settings:{display:'EUR',twelveKey:'',map:{},years:3,country:'CZ'},fx:{eurusd:1.16,czk:24.3}});
+let S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'null')||{});S.settings=Object.assign(blank().settings,S.settings);S.fx=Object.assign(blank().fx,S.fx);
+const St=()=>S.settings;
+const fx=(a,f,t)=>f===t?a:(f==='EUR'?a*S.fx.eurusd:a/S.fx.eurusd);
+const fm=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:0})+' '+(St().display==='EUR'?'€':'$');
+const sg=n=>(n>=0?'+':'−')+fm(Math.abs(n)),cl=n=>n>=0?'pos':'neg';
+const today=()=>new Date().toISOString().slice(0,10);
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));render()};
+const price=l=>{const p=S.prices[l.ticker];return p?{v:p.price,c:p.cur}:{v:l.price,c:l.cur}};
+const cv=l=>l.qty*fx(price(l).v,price(l).c,St().display);
+const cs=l=>fx(l.qty*l.price+(l.fee||0),l.cur,St().display);
+const endOf=(date,Y)=>{const e=new Date(date);e.setTime(e.getTime()+Math.round(Y*365.25*864e5));return e};
+const eur=x=>fx(x,St().display,'EUR');
+
+function taxSim(){
+ const Y=St().years||3,cu=St().display,cz=St().country=='CZ',yr=new Date().getFullYear();
+ let exU=0,txU=0,txVal=0;
+ S.lots.forEach(l=>{const g=cv(l)-cs(l);if(endOf(l.date,Y)<=Date.now())exU+=g;else{txU+=g;txVal+=cv(l)}});
+ let exR=0,txR=0,txProc=0;
+ S.closed.filter(x=>new Date(x.sellDate).getFullYear()==yr).forEach(x=>{const g=fx(x.proceeds-x.cost,x.cur,cu);
+  if(endOf(x.buyDate,Y)<=new Date(x.sellDate))exR+=g;else{txR+=g;txProc+=fx(x.proceeds,x.cur,cu)}});
+ const base=Math.max(0,txR+txU),exT=exU+exR;let lim=0,limN='';
+ if(cz){const procCZK=eur(txProc+txVal)*S.fx.czk,ok=procCZK<=100000;lim=ok?base:0;
+  limN=`príjmy z predaja mimo testu ≈ ${Math.round(procCZK).toLocaleString('cs-CZ')} Kč z 100 000 Kč`+(ok?' → všetko oslobodené':' → limit prekročený, oslobodenie neplatí')}
+ else{const cap=fx(500,'EUR',cu);lim=Math.min(cap,base);limN=`ročný limit 500 € (spoločný s prenájmom a inými príjmami)`}
+ return{exT,lim,tax:Math.max(0,base-lim),limN,exU,txU,exR,txR}}
+
+function render(){
+ const cu=St().display;$('cE').className=cu=='EUR'?'on':'';$('cU').className=cu=='USD'?'on':'';
+ const L=S.lots,tv=L.reduce((a,l)=>a+cv(l),0),tc=L.reduce((a,l)=>a+cs(l),0),pl=tv-tc;
+ $('total').textContent=fm(tv);
+ $('pl').textContent=sg(pl);$('pl').className=cl(pl);$('plp').textContent=(tc?(pl/tc*100).toFixed(1):0)+' % od nákupu';
+ const rc=S.closed.reduce((a,x)=>a+fx(x.proceeds-x.cost,x.cur,cu),0),dv=S.divs.reduce((a,x)=>a+fx(x.amount,x.cur,cu),0),rl=rc+dv;
+ $('rl').textContent=sg(rl);$('rl').className=cl(rl);$('rln').textContent=`predaje ${sg(rc)} · dividendy ${sg(dv)}`;
+ const last=S.snaps.at(-1);
+ if(last){const dd=tv-fx(last.eur,'EUR',cu);$('dr').textContent=sg(dd);$('dr').className=cl(dd);$('rd').textContent=last.date}else{$('dr').textContent='–';$('rd').textContent='zatiaľ nič'}
+ const g={};L.forEach(l=>g[l.type]=(g[l.type]||0)+cv(l));
+ $('comp').innerHTML=Object.entries(g).map(([k,v])=>`<div class=bar><span class=l>${k}</span><div class=t><div class=f style="width:${v/tv*100}%"></div></div><span class=v>${fm(v)} · ${(v/tv*100).toFixed(1)} %</span></div>`).join('');
+ const dp=S.deposits.reduce((a,x)=>a+fx(x.amount,x.cur||'EUR',cu),0),bal=tv-dp;
+ $('dep').textContent=fm(dp);$('depn').textContent=S.deposits.length+' pohybov';
+ $('bal').textContent=sg(bal);$('bal').className=cl(bal);$('balp').textContent=(dp>0?(bal/dp*100).toFixed(1):0)+' %';
+ const P={};L.forEach(l=>{const p=P[l.ticker]=P[l.ticker]||{t:l.ticker,ty:l.type,q:0,v:0,c:0,pr:price(l)};p.q+=l.qty;p.v+=cv(l);p.c+=cs(l)});
+ $('tb').innerHTML=Object.values(P).map(p=>{const g=p.v-p.c;return `<tr><td>${p.t}</td><td>${p.ty}</td><td>${+p.q.toFixed(8)}</td><td>${(p.c/p.q).toFixed(2)}</td><td>${fx(p.pr.v,p.pr.c,cu).toFixed(2)}</td><td>${fm(p.v)}</td><td class=${cl(g)}>${sg(g)}</td></tr>`}).join('');
+ const Y=St().years||3,cz=St().country=='CZ';$('yrs').textContent=Y;$('ctry').textContent=cz?'Česko':'Slovensko';let ex=0,exc=0,nx=0,nxc=0;
+ $('tt').innerHTML=[...L].sort((a,b)=>a.date<b.date?-1:1).map(l=>{const end=endOf(l.date,Y),left=Math.ceil((end-Date.now())/864e5),ok=left<=0,pct=Math.min(100,(1-Math.max(left,0)/(Y*365))*100);
+  ok?(ex+=cv(l),exc+=cs(l)):(nx+=cv(l),nxc+=cs(l));
+  return `<tr><td>${l.ticker}</td><td>${l.date}</td><td>${+l.qty.toFixed(8)}</td><td>${end.toISOString().slice(0,10)}</td><td class=${ok?'pos':'warn'}>${ok?'splnený ✓':left+' dní'}</td><td><div class=pb><i style="width:${pct}%"></i></div></td></tr>`}).join('');
+ $('ex').textContent=fm(ex);$('exg').textContent='zisk '+sg(ex-exc);$('nex').textContent=fm(nx);$('nexg').textContent='zisk '+sg(nx-nxc);
+ const T=taxSim();
+ $('x1').textContent=fm(T.exT);$('x1n').textContent=`nerealizovaný ${sg(T.exU)} · realizovaný tento rok ${sg(T.exR)}`;
+ $('x2l').textContent=cz?'Oslobodené limitom 100 000 Kč':'Oslobodené limitom 500 €';$('x2').textContent=fm(T.lim);$('x2n').textContent=T.limN;
+ $('x3').textContent=fm(T.tax);$('x3').className=T.tax>0?'warn':'pos';$('x3n').textContent='zisk mimo testu tento rok + nerealizovaný v teste';
+ $('x4').textContent=fm(T.exT+T.lim);$('x4n').textContent='časový test + limit';
+ $('note').textContent=(cz?'ČR: časový test 3 roky pre cenné papiere aj kryptoaktíva; osobitne hodnotový limit 100 000 Kč príjmov ročne. ':'SR: časový test 1 rok pre cenné papiere na regulovanom trhu; ročné oslobodenie 500 €. Pre kryptá na Slovensku si over pravidlá zvlášť. ')+'Orientačný výpočet, nie daňové poradenstvo. Kurz CZK/EUR: '+S.fx.czk.toFixed(2)+'.';
+ chart();
+}
+function chart(){const p=S.snaps.map(x=>[+new Date(x.date),fx(x.eur,'EUR',St().display)]),v=$('ch');
+ if(p.length<2){v.innerHTML='<text x=300 y=90 fill="#7f8aa8" text-anchor=middle font-size=14>Graf sa vykreslí po 2 dňoch (snímok sa ukladá pri obnovení cien)</text>';return}
+ const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys)*.97,y1=Math.max(...ys)*1.03;
+ const q=p.map(([x,y])=>[(x-x0)/(x1-x0||1)*590+5,160-(y-y0)/(y1-y0||1)*150]),ln=q.map(a=>a.join(',')).join(' ');
+ v.innerHTML=`<defs><linearGradient id=g x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#38bdf8" stop-opacity=.35 /><stop offset=1 stop-color="#38bdf8" stop-opacity=0 /></linearGradient></defs><polygon points="5,165 ${ln} 595,165" fill="url(#g)"/><polyline points="${ln}" fill=none stroke="#38bdf8" stroke-width=2.5 vector-effect="non-scaling-stroke"/>`}
+function setCur(x){St().display=x;save()}
+function openLot(){d.querySelector('form').reset();$('dt').value=today();d.showModal()}
+function saveLot(){S.lots.push({id:crypto.randomUUID(),ticker:$('t').value.toUpperCase(),type:$('ty').value,qty:+$('n').value,price:+$('bp').value,cur:$('cu').value,fee:+$('fe').value,date:$('dt').value});save()}
+function openBtc(){bd.querySelector('form').reset();$('b_d').value=today();bd.showModal()}
+function saveBtc(){const q=+$('b_q').value,p=+$('b_p').value,u=$('b_m').value=='total'?p/q:p;
+ S.lots.push({id:crypto.randomUUID(),ticker:'BTC',type:'Krypto',qty:q,price:u,cur:$('b_c').value,fee:+$('b_f').value||0,date:$('b_d').value,note:$('b_n').value,src:'trezor'});save();refresh()}
+function sellDlg(){s.querySelector('form').reset();$('st_d').value=today();s.showModal()}
+function sellLots(t,q,p,cur,date,src){let r=q;const L=S.lots.filter(l=>l.ticker==t).sort((a,b)=>a.date<b.date?-1:1);
+ for(const l of L){if(r<=1e-12)break;const u=Math.min(r,l.qty),f=u/l.qty;
+  S.closed.push({ticker:t,qty:u,buyDate:l.date,sellDate:date,proceeds:fx(u*p,cur,l.cur),cost:u*l.price+(l.fee||0)*f,cur:l.cur,heldDays:Math.floor((new Date(date)-new Date(l.date))/864e5),src});
+  l.fee=(l.fee||0)*(1-f);l.qty-=u;r-=u}
+ S.lots=S.lots.filter(l=>l.qty>1e-12);return r}
+function doSell(){const r=sellLots($('st_t').value.toUpperCase(),+$('st_n').value,+$('st_p').value,$('st_c').value,$('st_d').value);if(r>1e-9)alert('Predávaš o '+r+' ks viac, než máš.');save()}
+function dep(){const a=+prompt('Suma vkladu (záporná = výber) v '+St().display+':');if(a){S.deposits.push({date:today(),amount:a,cur:St().display});save()}}
+function cfg(){$('co').value=St().country;$('k').value=St().twelveKey||'';$('mp').value=JSON.stringify(St().map||{});$('y').value=St().years||3;c.showModal()}
+$('co').onchange=()=>{$('y').value=$('co').value=='CZ'?3:1};
+function saveCfg(){St().country=$('co').value;St().twelveKey=$('k').value.trim();try{St().map=JSON.parse($('mp').value||'{}')}catch(e){alert('Zlé JSON mapovanie')}St().years=+$('y').value||3;save()}
+function wipe(){if(confirm('Naozaj vymazať všetko?')){const st=S.settings;S=blank();S.settings=st;save();c.close()}}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='portfolio-'+today()+'.json';a.click()}
+
+async function refresh(){const msg=[],cu=St().display;
+ try{const r=await(await fetch('https://api.frankfurter.app/latest?from=EUR&to=USD,CZK')).json();S.fx.eurusd=r.rates.USD;if(r.rates.CZK)S.fx.czk=r.rates.CZK;msg.push('EUR/USD '+r.rates.USD)}catch(e){msg.push('kurz: chyba')}
+ try{const r=await(await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur,usd')).json();
+  S.prices.BTC={price:r.bitcoin[cu.toLowerCase()],cur:cu,t:Date.now()};msg.push('BTC '+S.prices.BTC.price)}catch(e){msg.push('BTC: chyba')}
+ if(St().twelveKey){for(const t of [...new Set(S.lots.filter(l=>l.type!='Krypto').map(l=>l.ticker))]){
+  const sym=(St().map||{})[t]||t;try{const r=await(await fetch(`https://api.twelvedata.com/price?symbol=${encodeURIComponent(sym)}&apikey=${St().twelveKey}`)).json();
+   if(r.price){S.prices[t]={price:+r.price,cur:S.lots.find(l=>l.ticker==t).cur,t:Date.now()};msg.push(t+' '+r.price)}else msg.push(t+': '+(r.message||'bez ceny'))}catch(e){msg.push(t+': chyba')}}}
+ else msg.push('ETF/akcie: bez API kľúča – ceny z posledného importu');
+ const v=S.lots.reduce((a,l)=>a+fx(cv(l),cu,'EUR'),0),dt=today();S.snaps=S.snaps.filter(x=>x.date!=dt);S.snaps.push({date:dt,eur:v});
+ $('st').textContent=new Date().toLocaleTimeString('cs-CZ')+' · '+msg.join(' · ');save()}
+
+const money=x=>{const m=String(x).replace(/,/g,'').match(/(-?)\D*?(-?)([\d.]+)/);return m?(m[1]||m[2]?-1:1)*parseFloat(m[3]):NaN};
+function parseRevolut(text){
+ text=text.replace(/\s+/g,' ');
+ const parts=text.split(/\b(USD|EUR) Transactions\b/),tx=[];
+ const RE=/(\d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT) (?:([A-Z][A-Z0-9.]{0,6}) )?(Cash top-up|Cash withdrawal|Custody fee|Dividend|Stock split|Trade - \w+)(.*?)(?= \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT |$)/g;
+ for(let i=1;i<parts.length;i+=2){const cur=parts[i],body=parts[i+1];let m;RE.lastIndex=0;
+  while((m=RE.exec(body))){const[,ds,sym,type,rest]=m,date=new Date(ds);
+   const o={cur,date,iso:date.toISOString().slice(0,10),sym,type};
+   if(type.startsWith('Trade')){const mm=rest.match(/([\d.]+) \D*([\d,.]+) (Buy|Sell) \D*([\d,.]+)/);if(!mm)continue;
+    o.qty=+mm[1];o.price=money(mm[2]);o.side=mm[3];o.value=money(mm[4])}
+   else if(type=='Stock split'){o.qty=parseFloat(rest.trim().split(' ')[0])}
+   else o.value=money(rest.trim().split(' ')[0]);
+   tx.push(o)}}
+ return tx.sort((a,b)=>a.date-b.date)}
+function importTx(tx){
+ S.lots=S.lots.filter(l=>l.src!='revolut');S.closed=S.closed.filter(x=>x.src!='revolut');S.deposits=S.deposits.filter(x=>x.src!='revolut');S.divs=S.divs.filter(x=>x.src!='revolut');
+ const n={b:0,s:0,d:0,v:0,sp:0};
+ for(const o of tx){
+  if(o.type.startsWith('Trade')&&o.side=='Buy'){S.lots.push({id:crypto.randomUUID(),ticker:o.sym,type:o.cur=='EUR'?'ETF':'Akcie',qty:o.qty,price:o.value/o.qty,cur:o.cur,fee:0,date:o.iso,src:'revolut'});n.b++}
+  else if(o.type.startsWith('Trade')){sellLots(o.sym,o.qty,o.value/o.qty,o.cur,o.iso,'revolut');n.s++}
+  else if(o.type=='Stock split'){const L=S.lots.filter(l=>l.ticker==o.sym&&l.src=='revolut'),h=L.reduce((a,l)=>a+l.qty,0);
+   if(h>0){const f=(h+o.qty)/h;L.forEach(l=>{l.qty*=f;l.price/=f});n.sp++}}
+  else if(o.type=='Cash top-up'||o.type=='Cash withdrawal'){S.deposits.push({date:o.iso,amount:o.value,cur:o.cur,src:'revolut'});n.d++}
+  else if(o.type=='Dividend'){S.divs.push({date:o.iso,ticker:o.sym,amount:o.value,cur:o.cur,src:'revolut'});n.v++}}
+ return n}
+async function pdfText(file){
+ if(!window.pdfjsLib){await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=ok;sc.onerror=()=>no(Error('pdf.js sa nepodarilo načítať – použi „Vložiť text“'));document.head.appendChild(sc)});
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let t='';
+ for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),tc=await pg.getTextContent();t+=tc.items.map(x=>x.str).join(' ')+' '}
+ return t}
+function doText(text){
+ if(/Profit and Loss Statement/.test(text)&&!/Account Statement/.test(text))return 'Výkaz ziskov a strát netreba – importuj „Account Statement“.';
+ const tx=parseRevolut(text);if(!tx.length)return 'Nenašiel som žiadne transakcie.';
+ const n=importTx(tx);return `Načítané: ${n.b} nákupov, ${n.s} predajov, ${n.d} vkladov/výberov, ${n.v} dividend, ${n.sp} splitov.`}
+$('fp').onchange=async e=>{let all='',msg=[];try{for(const f of e.target.files){const t=await pdfText(f);if(/Account Statement/.test(t))all+=t+' ';else msg.push(doText(t))}
+  if(all)msg.push(doText(all))}catch(err){msg.push(err.message)}alert(msg.join('\n'));e.target.value='';save()};
+function pasteImport(){alert(doText($('ptx').value));$('ptx').value='';save()}
+$('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.lots)throw Error('JSON nemá "lots"');
+ if(confirm('OK = nahradiť všetko, Zrušiť = zlúčiť')){const st=S.settings;S=Object.assign(blank(),j);S.settings=Object.assign(st,j.settings||{});S.fx=Object.assign(blank().fx,j.fx)}
+ else{S.lots.push(...j.lots);S.closed.push(...(j.closed||[]));S.deposits.push(...(j.deposits||[]));Object.assign(S.prices,j.prices||{})}save()}catch(err){alert(err.message)}e.target.value=''};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+render();refresh();
+</script></body></html>
