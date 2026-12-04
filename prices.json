@@ -1,10 +1,35 @@
 {
-  "updated": "2026-12-03T00:00:00Z",
-  "prices": {
-    "VUAA": {"price": 132.77, "cur": "EUR", "asof": "2026-12-03", "src": "revolut-vypis"},
-    "AUM5": {"price": 137.27, "cur": "EUR", "asof": "2026-12-03", "src": "revolut-vypis"},
-    "EUNK": {"price": 107.44, "cur": "EUR", "asof": "2026-12-03", "src": "revolut-vypis"},
-    "CEBL": {"price": 250.22, "cur": "EUR", "asof": "2026-12-03", "src": "revolut-vypis"},
-    "NVDA": {"price": 150.57, "cur": "USD", "asof": "2026-12-03", "src": "revolut-vypis"}
+ "updated": "2026-12-04T23:55:45Z",
+ "prices": {
+  "VUAA": {
+   "price": 130.97,
+   "cur": "EUR",
+   "asof": "2026-12-04",
+   "src": "yahoo"
+  },
+  "AUM5": {
+   "price": 135.395,
+   "cur": "EUR",
+   "asof": "2026-12-04",
+   "src": "yahoo"
+  },
+  "EUNK": {
+   "price": 107.38,
+   "cur": "EUR",
+   "asof": "2026-12-04",
+   "src": "yahoo"
+  },
+  "CEBL": {
+   "price": 243.25,
+   "cur": "EUR",
+   "asof": "2026-12-04",
+   "src": "yahoo"
+  },
+  "NVDA": {
+   "price": 138.81,
+   "cur": "USD",
+   "asof": "2026-12-04",
+   "src": "yahoo"
   }
+ }
 }
