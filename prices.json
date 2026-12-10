@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-09T02:37:04Z",
+ "updated": "2026-12-10T06:53:22Z",
  "prices": {
   "VUAA": {
-   "price": 128.575,
+   "price": 129.315,
    "cur": "EUR",
-   "asof": "2026-12-08",
+   "asof": "2026-12-09",
    "src": "yahoo"
   },
   "AUM5": {
-   "price": 132.9,
+   "price": 133.705,
    "cur": "EUR",
-   "asof": "2026-12-08",
+   "asof": "2026-12-09",
    "src": "yahoo"
   },
   "EUNK": {
-   "price": 106.8,
+   "price": 107.12,
    "cur": "EUR",
-   "asof": "2026-12-08",
+   "asof": "2026-12-09",
    "src": "yahoo"
   },
   "CEBL": {
-   "price": 236.9,
+   "price": 239.65,
    "cur": "EUR",
-   "asof": "2026-12-08",
+   "asof": "2026-12-09",
    "src": "yahoo"
   },
   "NVDA": {
-   "price": 129.86,
+   "price": 132.82,
    "cur": "USD",
-   "asof": "2026-12-08",
+   "asof": "2026-12-09",
    "src": "yahoo"
   }
  }
