@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T21:56:05Z",
+ "updated": "2026-12-24T21:58:26Z",
  "prices": {
   "VUAA": {
    "price": 133.17,
@@ -26,9 +26,9 @@
    "src": "yahoo"
   },
   "NVDA": {
-   "price": 140.81,
+   "price": 141.83,
    "cur": "USD",
-   "asof": "2026-12-23",
+   "asof": "2026-12-24",
    "src": "yahoo"
   }
  }
