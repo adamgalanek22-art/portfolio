@@ -5,7 +5,7 @@ import assert from 'assert';
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const pure = html.match(/\/\*PURE-START\*\/([\s\S]*?)\/\*PURE-END\*\//)[1];
 const api = new Function(pure + `
- return {parseRevolutText,parseRevolutCSV,parseAnyImport,applyImport,summarizeTx,seedLegacyHashes,classifyTicker,parseNum,parseDateISO,parsePortfolioBreakdown};`)();
+ return {parseRevolutText,parseRevolutCSV,parseAnyImport,applyImport,summarizeTx,seedLegacyHashes,classifyTicker,parseNum,parseDateISO,parsePortfolioBreakdown,summarizePositions,breakdownMismatches,assetColor};`)();
 const fx = (a,f,t)=>f===t?a:(f==='EUR'?a*1.16:a/1.16);
 let id=0; const newId=()=>'id'+(++id);
 const blank=()=>({lots:[],closed:[],deposits:[],divs:[],fees:[],txHashes:[],settings:{typeOverrides:{}}});
@@ -117,4 +117,39 @@ const legacyTx=api.parseRevolutText(`Account Statement EUR Transactions Date Sym
 n=api.applyImport(legacy,legacyTx,fx,newId);
 assert.equal(n.duplicates,2,'legacy dedupe');
 assert.equal(legacy.lots[0].qty,0.5);
+
+// 11) Súčty, vyhľadávanie a filtre pozícií (syntetické riadky ako z tabuľky)
+const rows=[
+ {t:'VUAA',ty:'ETF',src:'revolut',v:1500,c:1200},
+ {t:'EUNK',ty:'ETF',src:'revolut',v:500,c:550},
+ {t:'NVDA',ty:'Akcie',src:'revolut',v:800,c:600},
+ {t:'BTC',ty:'Krypto',src:'trezor',v:2000,c:1000},
+];
+let sum=api.summarizePositions(rows,'','all','value');
+assert.deepEqual([sum.count,sum.totalValue,sum.totalCost,sum.totalGain],[4,4800,3350,1450]);
+assert.equal(sum.rows[0].t,'BTC','zoradenie podľa hodnoty');
+sum=api.summarizePositions(rows,'','ETF','gain');
+assert.deepEqual(sum.rows.map(r=>r.t),['VUAA','EUNK']);
+assert.equal(sum.totalGain,250);
+sum=api.summarizePositions(rows,'trezor','all','ticker');
+assert.deepEqual([sum.count,sum.rows[0].t,sum.totalValue],[1,'BTC',2000]);
+sum=api.summarizePositions(rows,'nvd','Akcie','value');
+assert.equal(sum.count,1); assert.equal(sum.totalGain,200);
+sum=api.summarizePositions(rows,'neexistuje','all','value');
+assert.deepEqual([sum.count,sum.totalValue,sum.totalGain],[0,0,0]);
+assert.notEqual(api.assetColor('ETF'),api.assetColor('Akcie'));
+assert.notEqual(api.assetColor('Akcie'),api.assetColor('Krypto'));
+
+// 12) VUAA nesúlad množstva po importe sa ohlási; Trezor sa do porovnania nepočíta
+const lots=[
+ {ticker:'VUAA',qty:1.0,src:'revolut'},
+ {ticker:'BTC',qty:0.1,src:'trezor'},
+ {ticker:'EUNK',qty:2,src:'revolut'},
+];
+let bad=api.breakdownMismatches(lots,{VUAA:{qty:1.5},EUNK:{qty:2}});
+assert.equal(bad.length,1); assert.ok(bad[0].startsWith('VUAA'),'nesúlad VUAA ohlásený');
+assert.deepEqual(api.breakdownMismatches(lots,{VUAA:{qty:1},EUNK:{qty:2}}),[]);
+bad=api.breakdownMismatches(lots,{BTC:{qty:0.1}});
+assert.equal(bad.length,1,'BTC z Trezoru sa nesmie započítať do Revolut breakdown');
+
 console.log('OK – všetky syntetické testy prešli');

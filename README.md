@@ -2,6 +2,10 @@
 Osobný portfólio tracker (PWA) – iba kód aplikácie, žiadne osobné dáta
 
 ## Funkcie
+- Grafitová čierna minimalistická téma (v2.0): farebne odlíšené ETF (modrá),
+  akcie (fialová) a krypto/BTC (jantárová), donut zloženia, vyhľadávanie
+  a filtre pozícií, zoradenie, rolling sumy, detail aktíva v bottom sheete
+  (loty + časový test), sidebar na iPade/desktope a dock na iPhone.
 - Záložky Prehľad / ETF a akcie / Bitcoin (Trezor, ručné zadávanie).
 - Import Revolut výpisov akcií a ETF: Account Statement PDF, CSV alebo vložený text.
   Pred importom sa zobrazí náhľad počtov; import len dopĺňa nové transakcie,
